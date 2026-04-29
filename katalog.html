@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom Bucket</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Owl Carousel -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
+
+    /* Shop Section */
+    .shop_section {
+      padding: 60px 0;
+    }
+
+    .shop_section .heading_container h2 {
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .product-carousel .box {
+      background: #fff;
+      border: 2px solid #ff69b4; /* border pink */
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product-carousel .box:hover {
+      transform: scale(1.05);
+    }
+
+    .product-carousel .img-box img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product-carousel .detail-box h6 {
+      margin: 5px 0;
+    }
+
+    .product-carousel .detail-box span {
+      color: #ff69b4;
+      font-weight: bold;
+    }
+
+    .new span {
+      background: #ff69b4;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    /* Owl nav */
+    .owl-nav button {
+      background: #ff69b4 !important;
+      border-radius: 50% !important;
+      width: 40px;
+      height: 40px;
+      color: #fff !important;
+      font-size: 20px !important;
+      margin: 0 5px;
+    }
+
+    .owl-nav button:hover {
+      background: #ff85c1 !important;
+    }
+
+    .owl-dots {
+      margin-top: 15px;
+    }
+
+    .owl-dot span {
+      width: 12px;
+      height: 12px;
+      background: #ccc !important;
+      border-radius: 50%;
+      margin: 5px;
+    }
+
+    .owl-dot.active span {
+      background: #ff69b4 !important;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Bubble Chat / IG / Custom */
+    .bubble {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ff69b4;
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .bubble a:hover {
+      transform: scale(1.1);
+      background: #ff85c1;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Shop Section -->
+  <section class="shop_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Produk Terbaru!</h2>
+      </div>
+
+      <!-- Carousel Produk -->
+      <div class="owl-carousel product-carousel">
+        <!-- Produk 1 -->
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="images/M1.png" alt="">
+            </div>
+            <div class="detail-box">
+              <h6>Tulip Mini</h6>
+              <h6>Harga <span>Rp 35k</span></h6>
+            </div>
+            <div class="new"><span>New</span></div>
+          </a>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="images/M2.png" alt="">
+            </div>
+            <div class="detail-box">
+              <h6>Rabbit Cranci</h6>
+              <h6>Harga <span>Rp 10k</span></h6>
+            </div>
+            <div class="new"><span>New</span></div>
+          </a>
+        </div>
+
+        <!-- Produk 4 -->
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="images/M4.png" alt="">
+            </div>
+            <div class="detail-box">
+              <h6>Lampion Bulu Kawat</h6>
+              <h6>Harga <span>Rp 150k</span></h6>
+            </div>
+            <div class="new"><span>New</span></div>
+          </a>
+        </div>
+
+   
+        <!-- Produk 8 -->
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="images/M5.png" alt="">
+            </div>
+            <div class="detail-box">
+              <h6>Choco Miror Ganci</h6>
+              <h6>Harga <span>Rp 5k</span></h6>
+            </div>
+            <div class="new"><span>New</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="btn-box text-center mt-4"> 
+      </div>
+    </div>
+  </section>
+  <!-- End Shop Section -->
+
+   <!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    <!-- Kolom 1 -->
+    <div class="footer-about">
+      <h3>Bloom Bucket</h3>
+      <p>
+        "Bloom Bucket adalah brand yang menghadirkan kreasi buket unik dan estetik, nomor 1 di Indonesia. Dengan sentuhan kreatif dan penuh makna, setiap rangkaian bukan hanya indah dipandang, tetapi juga menjadi simbol kasih sayang dan kebahagiaan yang abadi."
+      </p>
+    </div>
+
+    <!-- Kolom 2 -->
+    <div class="footer-newsletter">
+      <h3>Newsletter</h3>
+      <form>
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit" class="bubble-btn">SUBSCRIBE</button>
+      </form>
+    </div>
+
+    <!-- Kolom 3 -->
+    <div class="footer-marketplace">
+      <h3>MARKETPLACE</h3>
+      <ul>
+        <li><a href="#">Tokopedia</a></li>
+        <li><a href="#">Shopee</a></li>
+        <li><a href="#">Tiktok Shop</a></li>
+        <li><a href="#">Lazada</a></li>
+        <li><a href="#">Blibli</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 4 -->
+    <div class="footer-contact">
+      <h3>KONTAK KAMI</h3>
+      <p>Jl. Warung Sila No 102 RT 02 RW 05 Ciganjur Kecamatan Jagakarsa Kota Jakarta Selatan 12630</p>
+      <p>📱 WhatsApp: +62 877-7354-1463</p>
+      <p>📧 Email: HananiaBloom@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CSS -->
+<style>
+.footer-section {
+  background: #ffb6c1; /* Pink lembut */
+  padding: 50px 20px;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.footer-section p, 
+.footer-section a {
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+.footer-section a:hover {
+  color: #ffe4ec; /* pink muda lebih terang */
+}
+
+.footer-newsletter input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  width: 100%;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.bubble-btn {
+  background: #ff69b4;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px; /* Buble */
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.bubble-btn:hover {
+  background: #ff85c1;
+  transform: scale(1.1);
+}
+
+.footer-marketplace ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-marketplace li {
+  margin-bottom: 10px;
+}
+</style>
+->
+
+<!-- Container Bubble -->
+<div class="bubble-container">
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/@hanania.driedflower" 
+     target="_blank" 
+     class="social-bubble instagram">
+     <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+     <span class="tooltip">Follow Me</span>
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/6287773541463" 
+     target="_blank" 
+     class="social-bubble whatsapp">
+     <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+     <span class="tooltip">Chat Me</span>
+  </a>
+</div>
+
+<style>
+  /* Container agar bubble sejajar */
+  .bubble-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    gap: 15px; /* jarak antar bubble */
+    z-index: 9999;
+  }
+
+  .social-bubble {
+    border-radius: 50%;
+    padding: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: pulse 1.5s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .social-bubble img {
+    width: 50px;
+    height: 50px;
+    display: block;
+  }
+
+  .social-bubble:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+  }
+
+  /* Instagram Bubble */
+  .instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
+
+  /* WhatsApp Bubble */
+  .whatsapp {
+    background: #25D366;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    bottom: 70px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .social-bubble:hover .tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Animasi Pulse */
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(0,0,0,0.4);
+    }
+    70% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 15px rgba(0,0,0,0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(0,0,0,0);
+    }
+  }
+</style>
+
+<!-- Bubble Keranjang -->
+<a href="custom.html" class="cart-bubble" title="Pesan Custom Buket">
+  🛒
+</a>
+
+<style>
+.cart-bubble {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #F7EFEA, #ff99cc);
+  color: white;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.2s ease-in-out;
+}
+
+.cart-bubble:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ff4d94, #ff80bf);
+}
+</style>
+
+
+  </section>
+
+  <!-- end info section -->
+
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
+  </script>
+  <script src="js/custom.js"></script>
+
+</body>
+
+</html>
+
+
+  <!-- Script -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    $(document).ready(function(){
+      $('.product-carousel').owlCarousel({
+        loop:true,
+        margin:20,
+        nav:true,
+        dots:true,
+        autoplay:true,
+        autoplayTimeout:3000,
+        autoplayHoverPause:true,
+        responsive:{
+          0:{ items:1 },
+          600:{ items:2 },
+          1000:{ items:4 }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
